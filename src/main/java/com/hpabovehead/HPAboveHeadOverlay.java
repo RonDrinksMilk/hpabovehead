@@ -38,7 +38,15 @@ public class HPAboveHeadOverlay extends Overlay
 
         int maxHp = client.getRealSkillLevel(Skill.HITPOINTS);
         int currentHp = client.getBoostedSkillLevel(Skill.HITPOINTS);
-        String text = currentHp + "/" + maxHp;
+        String text = "";
+        if (config.showMaxHealth())
+        {
+            text = currentHp + "/" + maxHp;
+        }
+        else
+        {
+            text = currentHp;
+        }
 
         // set font
         g.setFont(new Font(config.font().name(), Font.PLAIN, config.fontSize()));

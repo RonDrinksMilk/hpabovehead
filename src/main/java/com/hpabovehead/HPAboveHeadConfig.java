@@ -77,6 +77,16 @@ public interface HPAboveHeadConfig extends Config
 	}
 
 	@ConfigItem(
+			keyName = "showMaxHealth",
+			name = "Show Max Health",
+			description = "Toggle whether the max health value is displayed"
+	)
+	default boolean showMaxHealth()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 			keyName = "showBackground",
 			name = "Show Background",
 			description = "Draw a background behind the HP text"
